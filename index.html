@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenArt Generative Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Fundo escuro e estilização minimalista */
+        body { 
+            background-color: #0f172a; /* bg-slate-900 */
+            color: #f8fafc; /* text-slate-50 */
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; 
+        }
+        .card-hover:hover { 
+            transform: translateY(-4px); 
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3); 
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center py-12 px-6">
+    
+    <header class="text-center mb-14 w-full max-w-6xl">
+        <h1 class="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight text-white">
+            ZenArt <span class="text-indigo-400">Generative Studio</span>
+        </h1>
+        <p class="text-slate-400 text-lg">Central de Ferramentas Vetoriais para Plotter</p>
+    </header>
+
+    <main class="w-full max-w-7xl grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="app-grid">
+        </main>
+
+    <script>
+        // Central de configuração dos aplicativos
+        // Mude active para 'true' e defina a URL quando o app estiver adaptado.
+        const apps = [
+            { title: 'CMYK Studio', desc: 'Separação de cores e máscaras', url: 'cmyk-studio.html', active: false },
+            { title: 'Delaunay', desc: 'Triangulação vetorial', url: 'delaunay.html', active: false },
+            { title: 'Diff. Tracer', desc: 'Crescimento diferencial orgânico', url: 'diff-tracer.html', active: false },
+            { title: 'FlexKerf', desc: 'Padrões flexíveis p/ corte laser', url: 'flexkerf.html', active: false },
+            { title: 'Flow Fields', desc: 'Campos de fluxo dinâmicos', url: 'flow-fields.html', active: false },
+            { title: 'Hachuras', desc: 'Sombreamento por linhas', url: 'hachuras.html', active: false },
+            { title: 'Isometric Op Art', desc: 'Ilusões e malhas 3D', url: 'isometric.html', active: false },
+            { title: 'Isolines', desc: 'Topografia e ondas rítmicas', url: 'isolines.html', active: false },
+            { title: 'L-System', desc: 'Crescimento fractal botânico', url: 'l-system.html', active: false },
+            { title: 'Map Studio', desc: 'Mapas personalizados', url: 'map-studio.html', active: false },
+            { title: 'Online Studio v2', desc: 'Gerador Vetorial Avançado', url: 'online-studio.html', active: false },
+            { title: 'Optical Waves', desc: 'Ondas e distorções ópticas', url: 'optical-waves.html', active: false },
+            { title: 'Procedural', desc: 'Padrões matemáticos', url: 'procedural.html', active: false },
+            { title: 'Reaction Diff.', desc: 'Padrões orgânicos de Turing', url: 'reaction-diff.html', active: false },
+            { title: 'Spiral Art', desc: 'Espirais paramétricas', url: 'spiral-art.html', active: false },
+            { title: 'Spirograph', desc: 'Curvas harmônicas fechadas', url: 'spirograph.html', active: false },
+            { title: 'Stippling', desc: 'Pontilhismo dinâmico', url: 'stippling.html', active: false },
+            { title: 'String Art', desc: 'Tramas de pregos e linhas', url: 'string-art.html', active: false },
+            { title: 'Tipo Single-Line', desc: 'Tipografia de linha única', url: 'tipo-single-line.html', active: false },
+            { title: 'Tracer Centerline', desc: 'Extração de esqueleto', url: 'tracer-centerline.html', active: false },
+            { title: 'TSP One-Line', desc: 'Roteamento contínuo', url: 'tsp-one-line.html', active: false }
+        ];
+
+        const grid = document.getElementById('app-grid');
+
+        apps.forEach(app => {
+            const card = document.createElement('a');
+            
+            // Controle de link e estilo baseado no status (ativo/inativo)
+            card.href = app.active ? app.url : 'javascript:void(0)';
+            card.className = `block p-6 rounded-xl border border-slate-700 bg-slate-800/50 transition-all duration-300 relative overflow-hidden flex flex-col justify-between ${
+                app.active 
+                ? 'card-hover hover:border-indigo-500 cursor-pointer bg-slate-800' 
+                : 'opacity-50 cursor-not-allowed grayscale'
+            }`;
+
+            card.innerHTML = `
+                <div>
+                    <h2 class="text-xl font-bold text-white mb-2">${app.title}</h2>
+                    <p class="text-slate-400 text-sm leading-relaxed">${app.desc}</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-700 flex items-center justify-between">
+                    <span class="text-xs font-semibold tracking-wide uppercase ${app.active ? 'text-emerald-400' : 'text-amber-500'}">
+                        ${app.active ? 'Online' : 'Em migração'}
+                    </span>
+                    <svg class="w-5 h-5 ${app.active ? 'text-indigo-400' : 'text-slate-600'}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                    </svg>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    </script>
+</body>
+</html>
